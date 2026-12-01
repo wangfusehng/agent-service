@@ -27,3 +27,4 @@ async def query_candidate_products(
         products:list[Product] = await service.list_candidates(categories, premium_min, limit_per_category)
         #3.products转换为json返回给LLM
         return jsonable_encoder(products)
+

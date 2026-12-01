@@ -26,7 +26,7 @@ async def lifespan(app: FastAPI):
     logger.info(f"【{settings.app.name}】应用启动中...")
 
     from app.infra.database import check_database, close_database
-
+    from app.rag import close_rag
     try:
         # 1.检查业务数据库连接
         await check_database()
@@ -38,10 +38,13 @@ async def lifespan(app: FastAPI):
         yield
     finally:
         logger.info("应用关闭中... ")
-        # 3.关闭Checkpointer连接池
+        # 4. 关闭rag资源
+        close_rag()
+        # 5.关闭Checkpointer连接池
         await close_checkpointer()
-        # 4.关闭SQLAlchemy连接池
+        # 6.关闭SQLAlchemy连接池
         await close_database()
+
 
 #初始化FastAPI
 app = FastAPI(
