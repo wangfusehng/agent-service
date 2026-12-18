@@ -15,6 +15,7 @@ from app.core.config import settings
 from app.infra.database import check_database, close_database
 from app.modules.chat_thread.exceptions import ChatThreadNotFound
 from app.agents.insurance_advisor import init_insurance_agent
+from app.agents.orchestrator import init_insurance_orchestrator
 #日志配置
 configure_logging(settings.logging.level)
 #获取日志记录器
@@ -33,7 +34,8 @@ async def lifespan(app: FastAPI):
         # 2.初始化Checkpointer
         checkpointer = await init_checkpointer()
         # 3.初始化agent存放在FastAPI的共享状态中
-        app.state.agent = init_insurance_agent(checkpointer)
+        # app.state.agent = await init_insurance_agent(checkpointer)
+        app.state.agent = await init_insurance_orchestrator(checkpointer)
 
         yield
     finally:
